@@ -224,7 +224,7 @@
     const radio = $(`input[name="size"][value="${size}"]`);
     if (radio) radio.checked = true;
     const s = SIZES[size];
-    $('[data-size-name]').textContent = `${size} cm · ${s.seats} places`;
+    $('[data-size-name]').textContent = `${size} cm`;
     $('[data-spec-dims]').textContent = `${size} × ${DEPTH} × ${HEIGHT} cm`;
     $('[data-spec-weight]').textContent = `${s.kg} kg`;
     $('[data-eco]').textContent = eur2.format(s.eco);
@@ -280,7 +280,7 @@
 
     $('[data-add-to-cart]').addEventListener('click', () => {
       Cart.add({ color: state.color, size: state.size, qty: state.qty });
-      toast(`Banc Boucle ${state.size} cm — ${COLORS[state.color].name} ajouté au panier`);
+      toast(`Meuble Boucle ${state.size} cm — ${COLORS[state.color].name} ajouté au panier`);
       openCart();
     });
 
@@ -350,8 +350,8 @@
       box.innerHTML = `
         <div class="drawer__empty">
           <p>Votre panier est vide.</p>
-          <p>Le premier banc fait toujours le plus de bien.</p>
-          <a class="btn btn--line" href="#configurer" data-cart-close style="margin-top:24px">Composer mon banc</a>
+          <p>Le premier meuble fait toujours le plus de bien.</p>
+          <a class="btn btn--line" href="#configurer" data-cart-close style="margin-top:24px">Composer mon meuble</a>
         </div>`;
       return;
     }
@@ -359,8 +359,8 @@
       <div class="line">
         <div class="line__img"><img src="${Bench.thumb(i.color, i.size)}" alt="" class="${Bench.fallback ? 'fb-' + i.color : ''}"></div>
         <div>
-          <div class="line__name">Banc Boucle ${i.size}</div>
-          <div class="line__meta">${COLORS[i.color].name} · ${SIZES[i.size].seats} places</div>
+          <div class="line__name">Meuble Boucle ${i.size}</div>
+          <div class="line__meta">${COLORS[i.color].name}</div>
           <div class="line__qty" role="group" aria-label="Quantité">
             <button type="button" data-line="${i.id}" data-d="-1" aria-label="Retirer un">−</button>
             <span>${i.qty}</span>
