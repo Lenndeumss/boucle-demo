@@ -465,8 +465,6 @@ details[open] > summary::after { transform: rotate(135deg); }
 .exploded { width: 100%; height: auto; overflow: visible; }
 .exploded .ring { fill: none; stroke: rgba(243, 240, 234, .55); stroke-width: 1.4; }
 .exploded .ring--front { fill: url(#texAzur); stroke: rgba(243, 240, 234, .9); fill-rule: evenodd; }
-.exploded .key { fill: var(--dune); stroke: rgba(25, 26, 23, .6); stroke-width: 1; }
-.exploded .seat { fill: url(#texAzur); stroke: rgba(243, 240, 234, .9); stroke-width: 1.4; }
 .exploded .label { font-family: var(--sans); font-size: 13px; fill: rgba(243, 240, 234, .7); letter-spacing: .04em; }
 .exploded .label-line { stroke: rgba(243, 240, 234, .4); stroke-width: 1; stroke-dasharray: 3 4; }
 

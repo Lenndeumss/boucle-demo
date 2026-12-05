@@ -523,7 +523,7 @@
   const RINGS = 12;
   const R = { x: 60, y: 210, w: 460, h: 160, t: 30 };
   const DIR = { x: .52, y: -.4 };
-  let ringEls = [], keyEls = [], seatG, labelEls = [];
+  let ringEls = [], labelEls = [];
 
   function stadium(x, y, w, h) {
     const r = h / 2;
@@ -538,27 +538,14 @@
 
   function buildExploded() {
     if (!svg) return;
-    const gR = $('[data-rings]', svg), gK = $('[data-keys]', svg), gS = $('[data-seat]', svg);
+    const gR = $('[data-rings]', svg);
     const d = stadium(R.x, R.y, R.w, R.h) + ' ' + stadium(R.x + R.t, R.y + R.t, R.w - 2 * R.t, R.h - 2 * R.t);
     for (let i = RINGS - 1; i >= 0; i--) {
       const p = el('path', { d, class: i === 0 ? 'ring ring--front' : 'ring', 'fill-rule': 'evenodd' }, gR);
       if (i > 0) p.style.fill = `rgb(${34 + i * 1.2}, ${35 + i * 1.2}, ${31 + i})`;
       ringEls[i] = p;
     }
-    // clavettes (traversent la pile en partie basse)
-    [R.x + 120, R.x + R.w - 150].forEach(x => {
-      const g = el('g', {}, gK);
-      el('rect', { x, y: R.y + R.h - 22, width: 30, height: 14, rx: 3, class: 'key' }, g);
-      keyEls.push(g);
-    });
-    // assise
-    seatG = el('g', {}, gS);
-    const sx = R.x + 70, sw = R.w - 140, th = 12;
-    const bx = (RINGS - 1) * 4.5 * DIR.x, by = (RINGS - 1) * 4.5 * DIR.y;
-    el('path', { d: `M${sx},${R.y - th} L${sx + sw},${R.y - th} L${sx + sw + bx},${R.y - th + by} L${sx + bx},${R.y - th + by} Z`, class: 'seat', opacity: .85 }, seatG);
-    el('rect', { x: sx, y: R.y - th, width: sw, height: th, rx: 2, class: 'seat' }, seatG);
-
-    // étiquettes
+    // étiquette
     const lbl = (x1, y1, x2, y2, text, anchor = 'start') => {
       const g = el('g', { class: 'lbl' }, svg);
       el('line', { x1, y1, x2, y2, class: 'label-line' }, g);
@@ -568,17 +555,14 @@
       return g;
     };
     lbl(R.x + 20, R.y + 120, R.x - 10, R.y + 200, 'Anneau ×12', 'start');
-    lbl(R.x + 135, R.y + R.h - 8, R.x + 135, R.y + R.h + 46, 'Clavette ×2');
-    lbl(R.x + R.w * .62, R.y - 8, R.x + R.w * .62 + 120, R.y - 78, 'Assise');
   }
 
   function updateAssembly() {
     if (!asm || !ringEls.length) return;
     const r = asm.getBoundingClientRect();
     const p = clamp(-r.top / (r.height - vh));
-    const stack = easeInOut(clamp((p - .08) / .42));      // 0 éclaté → 1 empilé
-    const keys = easeInOut(clamp((p - .5) / .2));
-    const seat = easeInOut(clamp((p - .7) / .22));
+    // seules les lamelles bougent : elles se rapprochent sur toute la durée du scroll
+    const stack = easeInOut(clamp((p - .08) / .8));       // 0 éclaté → 1 empilé
     const gap = lerp(32, 4.5, stack);
 
     ringEls.forEach((ring, i) => {
@@ -586,16 +570,7 @@
       ring.setAttribute('transform', `translate(${i * gap * DIR.x} ${i * gap * DIR.y})`);
       ring.style.opacity = appear;
     });
-    keyEls.forEach((k, i) => {
-      const off = (1 - keys) * (i ? 120 : -120);
-      k.setAttribute('transform', `translate(${off} ${(1 - keys) * 40})`);
-      k.style.opacity = keys;
-    });
-    seatG.setAttribute('transform', `translate(0 ${(1 - seat) * -150})`);
-    seatG.style.opacity = seat;
     labelEls[0].style.opacity = 1 - stack * .6;
-    labelEls[1].style.opacity = keys * (1 - seat * .5);
-    labelEls[2].style.opacity = seat;
 
     const step = p < .5 ? 0 : p < .7 ? 1 : 2;
     $$('.steps li').forEach(li => li.classList.toggle('is-active', +li.dataset.step === step));
