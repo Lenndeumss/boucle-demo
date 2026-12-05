@@ -636,18 +636,6 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     $$('.reveal, .chunk').forEach(n => io.observe(n));
 
-    // compteurs
-    const cio = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const n = e.target, to = +n.dataset.count;
-        n.dataset.v = 0;
-        countTo(n, to);
-        cio.unobserve(n);
-      });
-    }, { threshold: .6 });
-    $$('[data-count]').forEach(n => cio.observe(n));
-
     // lien actif dans la navigation
     const links = $$('.main-nav a');
     const nio = new IntersectionObserver(entries => {
