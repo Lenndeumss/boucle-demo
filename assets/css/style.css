@@ -606,8 +606,19 @@ details[open] > summary::after { transform: rotate(135deg); }
   .main-nav a { font-family: var(--display); font-weight: 500; font-size: 1.7rem; letter-spacing: -.035em; padding: 10px 0; color: var(--ink); border-bottom: 1px solid var(--line); }
   .main-nav a::after { display: none; }
   .menu-btn { display: block; }
-  .config__grid { grid-template-columns: 1fr; }
-  .config__visual { position: relative; top: 0; }
+  /* configurateur empilé : l'aperçu reste collé en haut pendant qu'on choisit couleur et longueur */
+  .config__grid { grid-template-columns: 1fr; row-gap: 0; }
+  .config__visual { display: contents; }
+  .config__visual .stage {
+    position: sticky; top: calc(var(--header-h) + 10px); z-index: 5;
+    aspect-ratio: 2 / 1; max-height: 40vh; box-shadow: 0 0 0 10px var(--white);
+    transition: top .5s var(--ease);
+  }
+  /* l'en-tête se masque quand on descend : l'aperçu remonte avec lui */
+  body:has(.site-header.is-hidden) .config__visual .stage { top: 10px; }
+  .view-toggle { justify-self: start; }
+  .config__panel { margin-top: 32px; }
+  .impact { order: 2; margin-top: 40px; }
   .assembly__grid { grid-template-columns: 1fr; gap: 24px; }
   .steps { margin-top: 24px; gap: 14px; }
   .faq__grid { grid-template-columns: 1fr; }
