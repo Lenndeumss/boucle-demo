@@ -542,7 +542,7 @@
     const d = stadium(R.x, R.y, R.w, R.h) + ' ' + stadium(R.x + R.t, R.y + R.t, R.w - 2 * R.t, R.h - 2 * R.t);
     for (let i = RINGS - 1; i >= 0; i--) {
       const p = el('path', { d, class: i === 0 ? 'ring ring--front' : 'ring', 'fill-rule': 'evenodd' }, gR);
-      if (i > 0) p.style.fill = `rgb(${34 + i * 1.2}, ${35 + i * 1.2}, ${31 + i})`;
+      if (i > 0) p.style.fill = `rgb(${19 + i * 1.2}, ${35 + i * 1.2}, ${53 + i})`;
       ringEls[i] = p;
     }
     // étiquette
