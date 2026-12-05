@@ -127,7 +127,7 @@ em { font-style: normal; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.logo__svg { display: block; height: 22px; width: auto; aspect-ratio: 440 / 68; transition: opacity .3s; }
+.logo__svg { display: block; height: 22px; width: auto; aspect-ratio: 320 / 68; transition: opacity .3s; }
 .logo:hover .logo__svg { opacity: .72; }
 .logo--light { color: var(--paper); }
 
