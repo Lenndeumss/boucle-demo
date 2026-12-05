@@ -212,7 +212,13 @@ em { font-style: normal; }
 @keyframes cue { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
 
 /* ---------- Éclats de matière (parallax) ---------- */
-.chunks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+/* Les éclats passent derrière le contenu (photo du banc, textes), jamais devant :
+   chaque section qui en contient isole son empilement, et les éclats sont au fond. */
+.hero, .manifesto, .story, .news { position: relative; isolation: isolate; }
+.chunks { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+/* Hero plein écran : la vidéo du banc couvre tout le fond, les éclats seraient dessous. Ils n'apparaissent
+   qu'en mise en page empilée, où ils dépassent de derrière la photo encadrée. */
+.hero .chunks { display: none; }
 .chunk {
   position: absolute; left: var(--x); top: var(--y); width: var(--s);
   opacity: 0; transform: scale(.55) rotate(calc(var(--r) - 25deg));
@@ -670,6 +676,7 @@ details[open] > summary::after { transform: rotate(135deg); }
 
 /* ---------- Éclats du hero en mise en page empilée ---------- */
 @media (max-aspect-ratio: 3/2) {
+  .hero .chunks { display: block; }
   .hero .chunk:nth-child(1) { top: 74%; left: -12%; }
   .hero .chunk:nth-child(2) { top: 40%; left: 80%; }
   .hero .chunk:nth-child(3) { display: none; }
