@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boucle — Mobilier en plastique recyclé, emboîté, fabriqué en France</title>
+  <meta name="description" content="Bancs en plastique 100 % recyclé, assemblés par emboîtement : sans vis, sans clou, sans colle. Conçus et fabriqués en France. Choisissez votre couleur et votre longueur.">
+  <meta name="theme-color" content="#F3F0EA">
+  <meta property="og:title" content="Boucle — Le plastique d'hier, le banc de demain">
+  <meta property="og:description" content="Mobilier en plastique 100 % recyclé, emboîté sans vis, sans clou, sans colle. Fabriqué en France.">
+  <meta property="og:image" content="assets/img/hero-salon.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='18' width='52' height='28' rx='14' fill='none' stroke='%23191A17' stroke-width='7'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/img/hero-salon.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Banc Boucle",
+    "description": "Banc en plastique 100 % recyclé, assemblé par emboîtement, sans vis, sans clou, sans colle. Fabriqué en France.",
+    "image": "assets/img/banc-bleu.jpg",
+    "brand": { "@type": "Brand", "name": "Boucle" },
+    "material": "Plastique recyclé (PEHD)",
+    "countryOfOrigin": "FR",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "EUR",
+      "lowPrice": "490",
+      "highPrice": "690",
+      "availability": "https://schema.org/MadeToOrder"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Logotype bOUcle : le O reprend la forme du banc (une boucle), le U l'emboîtement -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-boucle" viewBox="-1 1 230 50">
+      <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6V44"/><circle cx="15" cy="32" r="12"/>
+        <path d="M59 6H79A19 19 0 0 1 79 44H59A19 19 0 0 1 59 6Z"/>
+        <path d="M110 6V29A15 15 0 0 0 140 29V6"/>
+        <path d="M174.2 24.3A12 12 0 1 0 174.2 39.7"/>
+        <path d="M187 6V44"/>
+        <path d="M200 32H224A12 12 0 1 0 221.2 39.7"/>
+      </g>
+    </symbol>
+  </svg>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="logo" href="#top" aria-label="Boucle, retour en haut de page">
+        <svg class="logo__svg" viewBox="-1 1 230 50" role="img" aria-label="Boucle"><use href="#logo-boucle"/></svg>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="#collection">Collection</a>
+        <a href="#configurer">Configurer</a>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#emboitement">Emboîtement</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="cart-btn" type="button" data-cart-open aria-label="Ouvrir le panier">
+          <span>Panier</span>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+          <span class="sr-only">Menu</span><i></i><i></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__media">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-salon.jpg" aria-hidden="true">
+          <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero__veil"></div>
+      </div>
+
+      <div class="hero__content container">
+        <div class="hero__intro">
+          <p class="eyebrow reveal">Mobilier circulaire · Conçu &amp; fabriqué en France</p>
+          <h1 class="hero__title reveal">Le plastique d'hier,<br><em>le banc de demain.</em></h1>
+        </div>
+        <div class="hero__side">
+          <p class="hero__lead reveal">Des meubles en plastique 100&nbsp;% recyclé, assemblés par simple emboîtement. Sans vis. Sans clou. Sans colle.</p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--ink" href="#configurer">Composer mon banc</a>
+            <a class="btn btn--line" href="#histoire">Notre histoire</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__foot container">
+        <span class="hero__caption">Banc Boucle 160&nbsp;cm — Bleu Azur</span>
+        <a class="scroll-cue" href="#manifeste" aria-label="Faire défiler"><span></span></a>
+      </div>
+
+      <!-- Éclats de matière (parallax) -->
+      <div class="chunks" aria-hidden="true">
+        <div class="chunk" style="--x:-6%;--y:60%;--s:clamp(170px,24vw,420px);--r:-18deg" data-speed="-0.35" data-mouse="18"><img src="assets/img/chunk-bleu.webp" alt=""></div>
+        <div class="chunk" style="--x:85%;--y:64%;--s:clamp(150px,19vw,340px);--r:24deg" data-speed="-0.55" data-mouse="28"><img src="assets/img/chunk-vert.webp" alt=""></div>
+        <div class="chunk chunk--far" style="--x:56%;--y:84%;--s:clamp(80px,9vw,160px);--r:60deg" data-speed="-0.2" data-mouse="10"><img src="assets/img/chunk-sable.webp" alt=""></div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="Nos engagements en bref">
+      <div class="marquee__track">
+        <span>0 vis</span><b>●</b><span>0 clou</span><b>●</b><span>0 colle</span><b>●</b><span>100&nbsp;% plastique recyclé</span><b>●</b><span>Fabriqué en France</span><b>●</b><span>Monomatériau, recyclable</span><b>●</b><span>Repris en fin de vie</span><b>●</b>
+        <span aria-hidden="true">0 vis</span><b aria-hidden="true">●</b><span aria-hidden="true">0 clou</span><b aria-hidden="true">●</b><span aria-hidden="true">0 colle</span><b aria-hidden="true">●</b><span aria-hidden="true">100&nbsp;% plastique recyclé</span><b aria-hidden="true">●</b><span aria-hidden="true">Fabriqué en France</span><b aria-hidden="true">●</b><span aria-hidden="true">Monomatériau, recyclable</span><b aria-hidden="true">●</b><span aria-hidden="true">Repris en fin de vie</span><b aria-hidden="true">●</b>
+      </div>
+    </div>
+
+    <!-- ============ MANIFESTE ============ -->
+    <section class="manifesto" id="manifeste">
+      <div class="container manifesto__inner">
+        <p class="eyebrow">Manifeste</p>
+        <p class="manifesto__text" data-words>Chaque moucheture que vous voyez est la trace d'une ancienne vie&nbsp;: un bouchon, un flacon, une cagette. Nous ne la cachons pas. Nous en faisons des meubles qui ne se vissent pas, ne se collent pas, et ne finiront jamais à la décharge.</p>
+      </div>
+      <div class="chunks" aria-hidden="true">
+        <div class="chunk" style="--x:-9%;--y:-6%;--s:clamp(160px,22vw,380px);--r:32deg" data-speed="0.4"><img src="assets/img/chunk-sable.webp" alt=""></div>
+        <div class="chunk chunk--far" style="--x:88%;--y:62%;--s:clamp(90px,11vw,190px);--r:-40deg" data-speed="0.2"><img src="assets/img/chunk-bleu.webp" alt=""></div>
+      </div>
+    </section>
+
+    <!-- ============ COLLECTION ============ -->
+    <section class="collection section" id="collection">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">La collection</p>
+          <h2 class="section-title">Une forme. <em>Trois longueurs, trois matières.</em></h2>
+          <p class="section-lead">Un anneau continu, des couches empilées, une assise posée. Le banc Boucle se décline selon votre espace — de l'entrée au salon.</p>
+        </header>
+
+        <div class="cards" data-cards>
+          <!-- rendues dynamiquement à partir de la même photo produit -->
+          <button class="card reveal" type="button" data-preset-color="lagon" data-preset-size="120">
+            <span class="card__stage"><canvas class="card__canvas" width="1000" height="260" data-thumb data-color="lagon" data-size="120"></canvas></span>
+            <span class="card__body">
+              <span class="card__name">Boucle 120</span>
+              <span class="card__meta">2 places · Vert Lagon</span>
+              <span class="card__price">490&nbsp;€</span>
+            </span>
+            <span class="card__cta">Configurer <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="card reveal" type="button" data-preset-color="azur" data-preset-size="160">
+            <span class="card__stage"><canvas class="card__canvas" width="1000" height="260" data-thumb data-color="azur" data-size="160"></canvas></span>
+            <span class="card__body">
+              <span class="card__name">Boucle 160</span>
+              <span class="card__meta">3 places · Bleu Azur</span>
+              <span class="card__price">590&nbsp;€</span>
+            </span>
+            <span class="card__cta">Configurer <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="card reveal" type="button" data-preset-color="dune" data-preset-size="200">
+            <span class="card__stage"><canvas class="card__canvas" width="1000" height="260" data-thumb data-color="dune" data-size="200"></canvas></span>
+            <span class="card__body">
+              <span class="card__name">Boucle 200</span>
+              <span class="card__meta">4 places · Sable Dune</span>
+              <span class="card__price">690&nbsp;€</span>
+            </span>
+            <span class="card__cta">Configurer <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONFIGURATEUR ============ -->
+    <section class="config section" id="configurer" aria-labelledby="config-title">
+      <div class="container config__grid">
+
+        <div class="config__visual">
+          <div class="stage" data-stage data-view="studio">
+            <div class="stage__studio">
+              <div class="stage__wrap" data-stage-wrap>
+                <canvas class="stage__canvas" width="2000" height="560" data-stage-canvas aria-label="Aperçu du banc configuré" role="img"></canvas>
+                <div class="dim" aria-hidden="true">
+                  <span class="dim__line"></span>
+                  <span class="dim__label" data-dim-label>160 cm</span>
+                </div>
+                <div class="dim-h" aria-hidden="true"><span class="dim-h__line"></span><span class="dim-h__label">42 cm</span></div>
+              </div>
+            </div>
+            <div class="stage__ambiance">
+              <img src="assets/img/hero-salon.webp" alt="Banc Boucle Bleu Azur dans un salon haussmannien" data-ambiance="azur" class="is-active" loading="lazy">
+              <img src="assets/img/lifestyle-vert.webp" alt="Banc Boucle Vert Lagon dans une entrée minimaliste" data-ambiance="lagon" loading="lazy">
+              <img src="assets/img/lifestyle-sable.webp" alt="Banc Boucle Sable Dune au pied d'un lit" data-ambiance="dune" loading="lazy">
+              <span class="stage__note">Photo d'ambiance — modèle 160&nbsp;cm</span>
+            </div>
+          </div>
+
+          <div class="view-toggle" role="group" aria-label="Type de vue">
+            <button type="button" class="is-active" aria-pressed="true" data-view-btn="studio">Studio</button>
+            <button type="button" aria-pressed="false" data-view-btn="ambiance">En situation</button>
+          </div>
+
+          <div class="impact" aria-live="polite">
+            <div class="impact__item">
+              <span class="impact__num" data-impact-kg>18</span><span class="impact__unit">kg</span>
+              <span class="impact__txt">de plastique recyclé</span>
+            </div>
+            <div class="impact__item">
+              <span class="impact__num" data-impact-caps>7 200</span>
+              <span class="impact__txt">bouchons qui ont trouvé une seconde vie<sup>*</sup></span>
+            </div>
+            <div class="impact__item">
+              <span class="impact__num">0</span>
+              <span class="impact__txt">vis, clou ou goutte de colle</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="config__panel">
+          <p class="crumbs"><a href="#collection">Collection</a> / Banc Boucle</p>
+          <h2 class="config__title" id="config-title">Banc Boucle</h2>
+          <p class="config__price"><span data-price>590&nbsp;€</span> <small>TTC · dont <span data-eco>6,00&nbsp;€</span> d'éco-participation</small></p>
+          <p class="config__desc">Un anneau de plastique recyclé massif, des couches emboîtées à la main, une assise qui se pose et se verrouille. Intérieur comme extérieur.</p>
+
+          <fieldset class="opt">
+            <legend class="opt__legend">Couleur <span data-color-name>Bleu Azur</span></legend>
+            <div class="swatches">
+              <label class="swatch">
+                <input type="radio" name="color" value="azur" checked>
+                <span class="swatch__chip" style="background-image:url(assets/img/texture-bleu-crop.jpg)"></span>
+                <span class="sr-only">Bleu Azur</span>
+              </label>
+              <label class="swatch">
+                <input type="radio" name="color" value="lagon">
+                <span class="swatch__chip" style="background-image:url(assets/img/texture-vert-crop.jpg)"></span>
+                <span class="sr-only">Vert Lagon</span>
+              </label>
+              <label class="swatch">
+                <input type="radio" name="color" value="dune">
+                <span class="swatch__chip" style="background-image:url(assets/img/texture-sable-crop.jpg)"></span>
+                <span class="sr-only">Sable Dune</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="opt">
+            <legend class="opt__legend">Longueur <span data-size-name>160 cm · 3 places</span></legend>
+            <div class="sizes">
+              <label class="size">
+                <input type="radio" name="size" value="120">
+                <span class="size__box"><strong>120 cm</strong><small>2 places · 490&nbsp;€</small></span>
+              </label>
+              <label class="size">
+                <input type="radio" name="size" value="160" checked>
+                <span class="size__box"><strong>160 cm</strong><small>3 places · 590&nbsp;€</small></span>
+              </label>
+              <label class="size">
+                <input type="radio" name="size" value="200">
+                <span class="size__box"><strong>200 cm</strong><small>4 places · 690&nbsp;€</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <dl class="specs">
+            <div><dt>Dimensions</dt><dd data-spec-dims>160 × 38 × 42 cm</dd></div>
+            <div><dt>Poids</dt><dd data-spec-weight>18 kg</dd></div>
+            <div><dt>Montage</dt><dd>5 min, sans outil</dd></div>
+          </dl>
+
+          <div class="buy">
+            <div class="qty" role="group" aria-label="Quantité">
+              <button type="button" data-qty="-1" aria-label="Diminuer la quantité">−</button>
+              <input type="number" value="1" min="1" max="20" inputmode="numeric" aria-label="Quantité" data-qty-input>
+              <button type="button" data-qty="1" aria-label="Augmenter la quantité">+</button>
+            </div>
+            <button class="btn btn--ink btn--block" type="button" data-add-to-cart>
+              Ajouter au panier — <span data-total>590&nbsp;€</span>
+            </button>
+          </div>
+
+          <ul class="reassure">
+            <li><span class="ico" aria-hidden="true">◐</span> Fabriqué à la commande en France — expédié sous 3 semaines</li>
+            <li><span class="ico" aria-hidden="true">◑</span> Livraison offerte en France métropolitaine</li>
+            <li><span class="ico" aria-hidden="true">◒</span> Garantie 10 ans · Reprise en fin de vie</li>
+          </ul>
+
+          <div class="accordions">
+            <details>
+              <summary>Fiche environnementale <span>Loi AGEC</span></summary>
+              <ul class="env">
+                <li><b>Matière recyclée</b><span>100&nbsp;% (plastique post-consommation)</span></li>
+                <li><b>Recyclabilité</b><span>100&nbsp;% — monomatériau, aucun composant à séparer</span></li>
+                <li><b>Substances</b><span>Conforme au règlement REACH</span></li>
+                <li><b>Lieu de fabrication</b><span>France</span></li>
+                <li><b>Fin de vie</b><span>Reprise gratuite par Boucle, refondu en nouveau mobilier</span></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Matière &amp; entretien</summary>
+              <p>Panneaux massifs de plastique recyclé teinté dans la masse : une rayure ne change pas la couleur. Résiste à l'eau, au gel et aux UV. Un chiffon humide et du savon noir suffisent.</p>
+            </details>
+            <details>
+              <summary>Livraison &amp; retours</summary>
+              <p>Livré à plat dans un carton recyclé, sans plastique de calage. Vous changez d'avis&nbsp;? 30 jours pour nous le retourner.</p>
+            </details>
+          </div>
+          <p class="footnote">* Estimation sur la base d'un bouchon moyen de 2,5&nbsp;g.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTOIRE ============ -->
+    <section class="story section" id="histoire">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Notre histoire</p>
+          <h2 class="section-title">Nous avons voulu un meuble<br><em>qui ne laisse rien derrière lui.</em></h2>
+        </header>
+
+        <!-- 01 -->
+        <article class="chapter">
+          <div class="chapter__text reveal">
+            <span class="chapter__num">01</span>
+            <h3>Tout commence dans un bac de tri.</h3>
+            <p>Bouchons, flacons, cagettes&nbsp;: nous récupérons des plastiques post-consommation auprès de filières de tri françaises. Ce qui devait être enfoui ou brûlé devient notre seule et unique matière première.</p>
+          </div>
+          <div class="chapter__visual chapter__visual--chunks" aria-hidden="true">
+            <img class="float" src="assets/img/chunk-bleu.webp" alt="" style="--fx:6%;--fy:6%;--fw:58%" data-speed="0.12">
+            <img class="float" src="assets/img/chunk-sable.webp" alt="" style="--fx:44%;--fy:38%;--fw:52%" data-speed="-0.1">
+            <img class="float" src="assets/img/chunk-vert.webp" alt="" style="--fx:14%;--fy:56%;--fw:36%" data-speed="0.22">
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="chapter chapter--rev">
+          <div class="chapter__text reveal">
+            <span class="chapter__num">02</span>
+            <h3>Broyé, lavé, pressé. Jamais maquillé.</h3>
+            <p>Le plastique est trié par couleur, lavé, broyé en paillettes puis pressé à chaud en panneaux massifs. Les mouchetures ne sont pas un décor&nbsp;: ce sont les anciennes vies du matériau. Aucun panneau n'est identique au précédent.</p>
+          </div>
+          <div class="chapter__visual chapter__visual--discs" aria-hidden="true">
+            <span class="disc" style="background-image:url(assets/img/texture-bleu-crop.jpg);--dx:4%;--dy:10%" data-speed="0.15"></span>
+            <span class="disc" style="background-image:url(assets/img/texture-vert-crop.jpg);--dx:36%;--dy:30%" data-speed="-0.08"></span>
+            <span class="disc" style="background-image:url(assets/img/texture-sable-crop.jpg);--dx:18%;--dy:52%" data-speed="0.24"></span>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="chapter">
+          <div class="chapter__text reveal">
+            <span class="chapter__num">03</span>
+            <h3>Sans vis. Sans clou. Sans colle.</h3>
+            <p>Nos pièces sont usinées au dixième de millimètre et s'assemblent par emboîtement, comme une menuiserie traditionnelle. Rien d'autre que du plastique recyclé&nbsp;: pas de métal à séparer, pas de colle qui empêche le recyclage. Le banc se monte en cinq minutes, à la main — et se démonte aussi vite pour déménager, réparer ou recycler.</p>
+            <a class="link-arrow" href="#emboitement">Voir l'emboîtement <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure class="chapter__visual chapter__visual--photo">
+            <img src="assets/img/joint-macro.webp" alt="Gros plan sur un assemblage par tenon et mortaise en plastique recyclé bleu" loading="lazy" data-speed="0.08">
+            <figcaption>Assemblage tenon-mortaise, tolérance ±0,1&nbsp;mm</figcaption>
+          </figure>
+        </article>
+
+        <!-- 04 -->
+        <article class="chapter chapter--rev">
+          <div class="chapter__text reveal">
+            <span class="chapter__num">04</span>
+            <h3>Fait en France. Pour durer, puis revenir.</h3>
+            <p>Chaque banc est fabriqué à la commande dans notre atelier en France, à quelques centaines de kilomètres de là où son plastique a été collecté. Monomatériau, il se répare pièce par pièce. Et le jour où vous n'en voulez plus, nous le reprenons pour en faire un nouveau. La boucle est bouclée.</p>
+          </div>
+          <div class="chapter__visual chapter__visual--loop" aria-hidden="true">
+            <svg viewBox="0 0 400 400" class="loop">
+              <defs>
+                <path id="loopPath" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
+              </defs>
+              <circle cx="200" cy="200" r="150" class="loop__ring"/>
+              <circle cx="200" cy="200" r="150" class="loop__run"/>
+              <g class="loop__nodes">
+                <g transform="translate(200 50)"><circle r="7"/><text y="-18">Collecte</text></g>
+                <g transform="translate(350 200)"><circle r="7"/><text x="18" y="5" text-anchor="start">Atelier</text></g>
+                <g transform="translate(200 350)"><circle r="7"/><text y="32">Chez vous</text></g>
+                <g transform="translate(50 200)"><circle r="7"/><text x="-18" y="5" text-anchor="end">Reprise</text></g>
+              </g>
+              <use class="loop__center" href="#logo-boucle" x="130" y="168" width="140" height="30"/>
+              <text class="loop__center-sub" x="200" y="222">∞ recyclable</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <div class="chunks" aria-hidden="true">
+        <div class="chunk" style="--x:90%;--y:6%;--s:clamp(140px,18vw,320px);--r:-12deg" data-speed="-0.3"><img src="assets/img/chunk-vert.webp" alt=""></div>
+        <div class="chunk chunk--far" style="--x:-3%;--y:46%;--s:clamp(80px,10vw,170px);--r:70deg" data-speed="0.35"><img src="assets/img/chunk-bleu.webp" alt=""></div>
+        <div class="chunk" style="--x:86%;--y:74%;--s:clamp(150px,20vw,360px);--r:150deg" data-speed="-0.45"><img src="assets/img/chunk-sable.webp" alt=""></div>
+      </div>
+    </section>
+
+    <!-- ============ EMBOÎTEMENT (scroll-driven) ============ -->
+    <section class="assembly" id="emboitement" data-assembly>
+      <div class="assembly__sticky">
+        <div class="container assembly__grid">
+          <div class="assembly__text">
+            <p class="eyebrow">Le système Boucle</p>
+            <h2 class="section-title">Douze anneaux.<br><em>Zéro fixation.</em></h2>
+            <ol class="steps">
+              <li data-step="0"><b>Empiler</b> Les anneaux de plastique recyclé s'empilent les uns contre les autres.</li>
+              <li data-step="1"><b>Verrouiller</b> Deux clavettes traversantes s'emboîtent et bloquent l'ensemble.</li>
+              <li data-step="2"><b>Poser</b> L'assise vient coiffer le tout. C'est fini — sans un outil.</li>
+            </ol>
+            <div class="assembly__meter"><span data-assembly-bar></span></div>
+          </div>
+          <div class="assembly__art">
+            <svg viewBox="0 0 760 420" class="exploded" data-exploded role="img" aria-label="Vue éclatée du banc Boucle qui s'assemble">
+              <defs>
+                <pattern id="texAzur" patternUnits="userSpaceOnUse" width="260" height="260">
+                  <image href="assets/img/texture-bleu-tile.jpg" width="260" height="260"/>
+                </pattern>
+              </defs>
+              <g data-rings></g>
+              <g data-keys></g>
+              <g data-seat></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENGAGEMENTS ============ -->
+    <section class="commit section" id="engagements">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Engagements &amp; conformité</p>
+          <h2 class="section-title">Écoresponsable, <em>preuves à l'appui.</em></h2>
+          <p class="section-lead">Nous préférons les faits aux slogans. Voici ce que chaque banc Boucle garantit — et ce que vous pouvez vérifier.</p>
+        </header>
+
+        <ul class="commit__grid">
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a18 18 0 1 0 18 18" /><path d="M42 10v14H28" /></svg>
+            <h3>100&nbsp;% recyclé</h3>
+            <p>Plastique post-consommation collecté et régénéré en France. Aucune matière vierge ajoutée.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="32" height="16" rx="8"/><path d="M8 24h32"/></svg>
+            <h3>Monomatériau</h3>
+            <p>Un seul matériau, de l'assise aux clavettes&nbsp;: le banc se recycle entièrement, sans démontage complexe.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30h10v-8h8v8h10"/><path d="M10 38h28"/><path d="M16 14l16 16M32 14L16 30" opacity=".35"/></svg>
+            <h3>0 vis · 0 clou · 0 colle</h3>
+            <p>Assemblage par emboîtement. Démontable à l'infini, réparable pièce par pièce.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s14-12 14-23a14 14 0 0 0-28 0c0 11 14 23 14 23z"/><circle cx="24" cy="19" r="5"/></svg>
+            <h3>Fabriqué en France</h3>
+            <p>Conçu, usiné et assemblé dans notre atelier français. Circuit court, de la collecte à la livraison.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l15 6v11c0 9-6.5 16-15 19-8.5-3-15-10-15-19V12z"/><path d="M17 24l5 5 9-10"/></svg>
+            <h3>Conforme REACH</h3>
+            <p>Matière contrôlée, sans substances extrêmement préoccupantes. Teinte dans la masse, sans peinture ni vernis.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 16h16M16 23h16M16 30h10"/></svg>
+            <h3>REP ameublement &amp; AGEC</h3>
+            <p>Éco-participation reversée à la filière de recyclage du meuble. Fiche environnementale publiée pour chaque produit.</p>
+          </li>
+        </ul>
+
+        <div class="figures">
+          <div class="figure reveal"><span class="figure__num" data-count="18">0</span><span class="figure__unit">kg</span><p>de plastique sauvé par banc 160&nbsp;cm</p></div>
+          <div class="figure reveal"><span class="figure__num" data-count="5">0</span><span class="figure__unit">min</span><p>pour le monter, sans outil</p></div>
+          <div class="figure reveal"><span class="figure__num" data-count="10">0</span><span class="figure__unit">ans</span><p>de garantie, structure et assise</p></div>
+          <div class="figure reveal"><span class="figure__num figure__num--inf">∞</span><p>recyclable, et repris par nos soins</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSPIRATIONS ============ -->
+    <section class="gallery section" id="inspirations">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Inspirations</p>
+          <h2 class="section-title">Chez vous, <em>partout.</em></h2>
+        </header>
+      </div>
+      <div class="gallery__row">
+        <figure class="shot shot--wide" data-speed="0.06">
+          <img src="assets/img/hero-salon.webp" alt="Banc Boucle Bleu Azur dans un salon haussmannien lumineux" loading="lazy">
+          <figcaption><span>Salon · Bleu Azur · 160&nbsp;cm</span><button type="button" data-preset-color="azur" data-preset-size="160">Configurer →</button></figcaption>
+        </figure>
+        <figure class="shot" data-speed="-0.06">
+          <img src="assets/img/lifestyle-vert.webp" alt="Banc Boucle Vert Lagon dans une entrée en béton ciré" loading="lazy">
+          <figcaption><span>Entrée · Vert Lagon · 120&nbsp;cm</span><button type="button" data-preset-color="lagon" data-preset-size="120">Configurer →</button></figcaption>
+        </figure>
+        <figure class="shot" data-speed="0.1">
+          <img src="assets/img/lifestyle-sable.webp" alt="Banc Boucle Sable Dune au pied d'un lit" loading="lazy">
+          <figcaption><span>Chambre · Sable Dune · 160&nbsp;cm</span><button type="button" data-preset-color="dune" data-preset-size="160">Configurer →</button></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq section" id="faq">
+      <div class="container faq__grid">
+        <header class="section-head">
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 class="section-title">Tout ce que <em>vous vous demandez.</em></h2>
+        </header>
+        <div class="faq__list">
+          <details>
+            <summary>Un meuble sans vis ni colle, c'est vraiment solide&nbsp;?</summary>
+            <p>Oui. L'emboîtement répartit les efforts sur toute la surface de contact, là où une vis concentre la charge en un point. Une fois verrouillé, le banc ne bouge plus — et il ne prend pas de jeu avec le temps.</p>
+          </details>
+          <details>
+            <summary>Puis-je l'installer dehors&nbsp;?</summary>
+            <p>Absolument. Le plastique recyclé ne craint ni la pluie, ni le gel, ni le soleil. Il ne pourrit pas, ne rouille pas et ne demande aucun traitement.</p>
+          </details>
+          <details>
+            <summary>Les couleurs varient-elles d'un banc à l'autre&nbsp;?</summary>
+            <p>Légèrement, et c'est voulu. Les mouchetures dépendent du lot de plastique collecté&nbsp;: chaque banc est unique. La teinte de fond, elle, reste constante.</p>
+          </details>
+          <details>
+            <summary>Comment fonctionne la reprise en fin de vie&nbsp;?</summary>
+            <p>Contactez-nous&nbsp;: nous organisons l'enlèvement, le banc est démonté, broyé et refondu pour fabriquer de nouvelles pièces. Gratuitement.</p>
+          </details>
+          <details>
+            <summary>Quels sont les délais de livraison&nbsp;?</summary>
+            <p>Chaque banc est fabriqué à la commande&nbsp;: comptez environ 3 semaines entre votre commande et l'expédition, puis 2 à 4 jours de livraison en France métropolitaine.</p>
+          </details>
+          <details>
+            <summary>Proposez-vous des dimensions sur mesure&nbsp;?</summary>
+            <p>Pour les professionnels (hôtels, bureaux, espaces publics), oui&nbsp;: écrivez-nous, nos anneaux se combinent pour atteindre la longueur souhaitée.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="news">
+      <div class="container news__inner">
+        <h2 class="news__title">Le prochain meuble Boucle<br><em>sera fait de vos bouchons.</em></h2>
+        <form class="news__form" data-news novalidate>
+          <label for="news-email" class="sr-only">Adresse e-mail</label>
+          <input id="news-email" type="email" placeholder="votre@email.fr" autocomplete="email" required>
+          <button class="btn btn--paper" type="submit">Être prévenu</button>
+        </form>
+        <p class="news__msg" data-news-msg role="status"></p>
+      </div>
+      <div class="chunks" aria-hidden="true">
+        <div class="chunk" style="--x:78%;--y:-30%;--s:clamp(160px,22vw,380px);--r:20deg" data-speed="-0.25"><img src="assets/img/chunk-bleu.webp" alt=""></div>
+        <div class="chunk chunk--far" style="--x:4%;--y:60%;--s:clamp(90px,10vw,170px);--r:-30deg" data-speed="0.2"><img src="assets/img/chunk-vert.webp" alt=""></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo logo--light" href="#top">
+          <svg class="logo__svg" viewBox="-1 1 230 50" role="img" aria-label="Boucle"><use href="#logo-boucle"/></svg>
+        </a>
+        <p>Mobilier en plastique recyclé, emboîté sans vis, sans clou, sans colle. Conçu et fabriqué en France.</p>
+      </div>
+      <nav aria-label="Boutique">
+        <h3>Boutique</h3>
+        <a href="#collection">Collection</a>
+        <a href="#configurer">Configurer mon banc</a>
+        <a href="#inspirations">Inspirations</a>
+      </nav>
+      <nav aria-label="Maison">
+        <h3>Maison</h3>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#emboitement">Le système Boucle</a>
+        <a href="#engagements">Engagements</a>
+      </nav>
+      <nav aria-label="Aide">
+        <h3>Aide</h3>
+        <a href="#faq">FAQ</a>
+        <a href="#faq">Livraison &amp; retours</a>
+        <a href="#faq">Reprise en fin de vie</a>
+      </nav>
+    </div>
+    <div class="container footer__legal">
+      <span>© 2026 Boucle — Fabriqué en France</span>
+      <span><a href="#">Mentions légales</a> · <a href="#">CGV</a> · <a href="#">Confidentialité</a> · <a href="#">Cookies</a></span>
+    </div>
+  </footer>
+
+  <!-- ============ PANIER ============ -->
+  <div class="drawer-backdrop" data-cart-close hidden></div>
+  <aside class="drawer" id="cart" aria-label="Panier" aria-hidden="true" data-drawer>
+    <header class="drawer__head">
+      <h2>Votre panier</h2>
+      <button type="button" class="drawer__close" data-cart-close aria-label="Fermer le panier">×</button>
+    </header>
+    <div class="drawer__body" data-cart-items></div>
+    <footer class="drawer__foot">
+      <div class="drawer__row"><span>Sous-total</span><span data-cart-subtotal>0 €</span></div>
+      <div class="drawer__row drawer__row--muted"><span>dont éco-participation</span><span data-cart-eco>0 €</span></div>
+      <div class="drawer__row drawer__row--muted"><span>Livraison</span><span>Offerte</span></div>
+      <button class="btn btn--ink btn--block" type="button" data-checkout>Passer commande</button>
+      <p class="drawer__note">Paiement sécurisé · Fabriqué à la commande en France</p>
+    </footer>
+  </aside>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
