@@ -450,8 +450,9 @@ details[open] > summary::after { transform: rotate(135deg); }
 .loop__center-sub { font-family: var(--sans); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; text-anchor: middle; fill: var(--muted); }
 
 /* ---------- Emboîtement ---------- */
-.assembly { position: relative; height: 320vh; background: var(--ink); color: var(--paper); }
-.assembly__sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+/* Pas d’épinglage : la section défile comme les autres, et les anneaux se rapprochent pendant qu’elle traverse l’écran. */
+.assembly { position: relative; background: var(--ink); color: var(--paper); }
+.assembly__sticky { min-height: 100vh; padding: clamp(72px, 10vh, 120px) 0; display: flex; align-items: center; overflow: hidden; }
 .assembly__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .assembly .eyebrow { color: rgba(243, 240, 234, .6); }
 .assembly .section-title em { color: rgba(243, 240, 234, .55); }

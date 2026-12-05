@@ -520,6 +520,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const asm = $('[data-assembly]');
   const svg = $('[data-exploded]');
+  const asmArt = $('.assembly__art');
   const RINGS = 12;
   const R = { x: 60, y: 210, w: 460, h: 160, t: 30 };
   const DIR = { x: .52, y: -.4 };
@@ -559,9 +560,11 @@
 
   function updateAssembly() {
     if (!asm || !ringEls.length) return;
-    const r = asm.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - vh));
-    // seules les lamelles bougent : elles se rapprochent sur toute la durée du scroll
+    // la section n’étant plus épinglée, l’animation suit le dessin pendant qu’il traverse l’écran :
+    // elle démarre quand son centre entre en bas (95 % de la hauteur) et finit un peu au-dessus du milieu (35 %)
+    const a = (asmArt || asm).getBoundingClientRect();
+    const p = clamp((vh * .95 - (a.top + a.height / 2)) / (vh * .6));
+    // seules les lamelles bougent : elles se rapprochent pendant ce passage
     const stack = easeInOut(clamp((p - .08) / .8));       // 0 éclaté → 1 empilé
     const gap = lerp(32, 4.5, stack);
 
