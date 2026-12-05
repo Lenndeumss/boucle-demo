@@ -1,5 +1,5 @@
 /* =========================================================
-   BOUCLE — interactions
+   ZÉCLOU — interactions
    - Rendu temps réel du banc (longueur + couleur) sur canvas
    - Panier (localStorage) + tiroir
    - Parallax des éclats de matière, révélations au scroll
@@ -308,7 +308,7 @@
      3. Panier
      ========================================================= */
   const Cart = {
-    key: 'boucle-cart-v1',
+    key: 'zeclou-cart-v1',
     items: [],
     load() {
       try { this.items = JSON.parse(localStorage.getItem(this.key)) || []; } catch (e) { this.items = []; }

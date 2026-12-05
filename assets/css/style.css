@@ -1,5 +1,5 @@
 /* =========================================================
-   BOUCLE — Mobilier en plastique recyclé
+   ZÉCLOU — Mobilier en plastique recyclé
    Design system : papier chaud, encre, trois matières.
    ========================================================= */
 
@@ -127,7 +127,7 @@ em { font-style: italic; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.logo__svg { display: block; height: 26px; width: auto; aspect-ratio: 230 / 50; transition: opacity .3s; }
+.logo__svg { display: block; height: 28px; width: auto; aspect-ratio: 242 / 68; transition: opacity .3s; }
 .logo:hover .logo__svg { opacity: .72; }
 .logo--light { color: var(--paper); }
 
