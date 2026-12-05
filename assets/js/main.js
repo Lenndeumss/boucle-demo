@@ -1,5 +1,5 @@
 /* =========================================================
-   ZÉCLOU — interactions
+   ZECLO — interactions
    - Rendu temps réel du banc (longueur + couleur) sur canvas
    - Panier (localStorage) + tiroir
    - Parallax des éclats de matière, révélations au scroll

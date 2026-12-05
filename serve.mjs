@@ -34,4 +34,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('404');
   }
-}).listen(port, () => console.log(`Zéclou → http://localhost:${port}`));
+}).listen(port, () => console.log(`Zeclo → http://localhost:${port}`));
