@@ -415,7 +415,6 @@ details[open] > summary::after { transform: rotate(135deg); }
 .chapter p { margin-top: 20px; color: var(--ink-2); font-size: 1.05rem; max-width: 50ch; }
 
 .chapter__visual { position: relative; aspect-ratio: 1 / 1; }
-.chapter__visual--chunks .float { position: absolute; left: var(--fx); top: var(--fy); width: var(--fw); filter: drop-shadow(0 24px 34px rgba(25, 26, 23, .18)); }
 .chapter__visual--discs .disc {
   position: absolute; left: var(--dx); top: var(--dy); width: 46%; aspect-ratio: 1; border-radius: 50%;
   background-size: cover; background-position: center; box-shadow: 0 30px 60px -20px rgba(25, 26, 23, .35), inset 0 0 0 1px rgba(255, 255, 255, .2);
