@@ -451,6 +451,7 @@
   let vh = window.innerHeight;
   let lastY = window.scrollY;
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+  let hasMouse = false;   // vrai dès que la souris bouge (pas sur écran tactile)
 
   // éléments parallax : position mesurée sans transformation, puis mise en cache
   let px = [];
@@ -560,16 +561,24 @@
 
   function updateAssembly() {
     if (!asm || !ringEls.length) return;
-    // la section n’étant plus épinglée, l’animation suit le dessin pendant qu’il traverse l’écran :
-    // elle démarre quand son centre entre en bas (95 % de la hauteur) et finit un peu au-dessus du milieu (35 %)
-    const a = (asmArt || asm).getBoundingClientRect();
-    const p = clamp((vh * .95 - (a.top + a.height / 2)) / (vh * .6));
-    // seules les lamelles bougent : elles se rapprochent pendant ce passage
-    const stack = easeInOut(clamp((p - .08) / .8));       // 0 éclaté → 1 empilé
-    const gap = lerp(32, 4.5, stack);
+    let p, stack;
+    if (hasMouse) {
+      // à la souris : lamelles écartées quand le curseur est en haut du fond bleu, rapprochées quand il arrive en bas.
+      // En faisant défiler, le fond bleu glisse sous le curseur : la molette joue donc la même animation.
+      const s = asm.getBoundingClientRect(), cy = (mouse.sy + 1) / 2 * vh;
+      p = clamp((cy - s.top - s.height * .12) / (s.height * .76));
+      stack = easeInOut(p);
+    } else {
+      // écran tactile : l’animation suit le dessin pendant qu’il traverse l’écran,
+      // de son entrée en bas (centre à 95 % de la hauteur) jusqu’un peu au-dessus du milieu (35 %)
+      const a = (asmArt || asm).getBoundingClientRect();
+      p = clamp((vh * .95 - (a.top + a.height / 2)) / (vh * .6));
+      stack = easeInOut(clamp((p - .08) / .8));
+    }
+    const gap = lerp(32, 4.5, stack);   // 0 éclaté → 1 empilé
 
     ringEls.forEach((ring, i) => {
-      const appear = clamp(p * 10 - i * .25 + 1);
+      const appear = hasMouse ? 1 : clamp(p * 10 - i * .25 + 1);
       ring.setAttribute('transform', `translate(${i * gap * DIR.x} ${i * gap * DIR.y})`);
       ring.style.opacity = appear;
     });
@@ -686,6 +695,7 @@
   window.addEventListener('resize', () => { vh = window.innerHeight; measureParallax(); requestTick(); });
   window.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
+    hasMouse = true;
     mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
     mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
     requestTick();
