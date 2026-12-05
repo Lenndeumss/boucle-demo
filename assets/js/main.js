@@ -705,3 +705,55 @@
   measureParallax();
   requestTick();
 })();
+
+/* ---------- Curseur (le même que sur lennuts.com) ----------
+   Le point suit la souris exactement, le cercle le rattrape en douceur. Ils grossissent sur ce qui se clique
+   et passent en crème quand le fond sous la souris est foncé (section emboîtement, pied de page, boutons marine). */
+(() => {
+  const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+  if (!dot || !ring) return;
+  const CLICKABLE = 'a, button, summary, label, select, input, textarea, [role="button"], .swatch, .size';
+  let mx = -100, my = -100, rx = -100, ry = -100, running = false, lastCheck = 0, on = false;
+
+  // fond réellement visible sous la souris : premier fond opaque en remontant les parents
+  const isDark = el => {
+    if (el.closest('.btn--line:hover')) return true;   // son fond marine au survol est un pseudo-élément
+    for (; el && el !== document.documentElement; el = el.parentElement) {
+      const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if (!m) continue;
+      const [r, g, b, a = 1] = m.map(Number);
+      if (a < .5) continue;
+      return (.2126 * r + .7152 * g + .0722 * b) / 255 < .45;
+    }
+    return false;
+  };
+  const check = () => {
+    const el = document.elementFromPoint(mx, my);
+    if (!el) return;
+    const hover = !!el.closest(CLICKABLE), dark = isDark(el);
+    for (const n of [dot, ring]) { n.classList.toggle('is-hover', hover); n.classList.toggle('is-inverted', dark); }
+  };
+  const loop = t => {
+    rx += (mx - rx) * .15; ry += (my - ry) * .15;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    if (t - lastCheck > 120) { lastCheck = t; check(); }   // suit aussi le défilement et les survols animés
+    if (Math.abs(mx - rx) > .3 || Math.abs(my - ry) > .3) requestAnimationFrame(loop); else running = false;
+  };
+  const wake = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+
+  const enable = () => { on = fine.matches; document.documentElement.classList.toggle('has-cursor', on); };
+  enable();
+  fine.addEventListener?.('change', enable);
+
+  document.addEventListener('pointermove', e => {
+    if (!on || e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    dot.classList.remove('is-hidden'); ring.classList.remove('is-hidden');
+    wake();
+  }, { passive: true });
+  window.addEventListener('scroll', () => { if (on) check(); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { dot.classList.add('is-hidden'); ring.classList.add('is-hidden'); });
+  document.documentElement.addEventListener('mouseenter', () => { dot.classList.remove('is-hidden'); ring.classList.remove('is-hidden'); });
+})();

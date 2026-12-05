@@ -690,3 +690,28 @@ details[open] > summary::after { transform: rotate(135deg); }
   .exploded .lbl { display: none; }
   .assembly__text .steps li { padding-left: 40px; }
 }
+
+/* ---------- Curseur ----------
+   Un point plein qui suit la souris et un cercle fin qui le rattrape. Ils grossissent sur ce qui se clique
+   et passent en crème sur les fonds foncés. Activé par le script (classe has-cursor), souris uniquement. */
+.cursor-dot, .cursor-ring { display: none; }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { display: block; }
+.cursor-dot {
+  position: fixed; top: 0; left: 0; width: 8px; height: 8px; background: var(--ink); border-radius: 50%;
+  pointer-events: none; z-index: 99999; transform: translate(-50%, -50%); transition: transform .15s, opacity .15s, background-color .2s;
+}
+.cursor-ring {
+  position: fixed; top: 0; left: 0; width: 36px; height: 36px; border: 1.5px solid var(--ink); border-radius: 50%;
+  pointer-events: none; z-index: 99998; transform: translate(-50%, -50%); opacity: .45;
+  transition: width .25s, height .25s, opacity .25s, border-color .2s;
+}
+.cursor-dot.is-hover { transform: translate(-50%, -50%) scale(2.2); }
+.cursor-ring.is-hover { width: 52px; height: 52px; opacity: .25; }
+.cursor-dot.is-hidden, .cursor-ring.is-hidden { opacity: 0; }
+.cursor-dot.is-inverted { background: var(--paper); }
+.cursor-ring.is-inverted { border-color: var(--paper); }
+@media (max-width: 900px), (pointer: coarse) {
+  html.has-cursor, html.has-cursor * { cursor: auto !important; }
+  html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { display: none; }
+}
