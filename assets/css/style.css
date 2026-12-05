@@ -127,7 +127,7 @@ em { font-style: normal; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.logo__svg { display: block; height: 28px; width: auto; aspect-ratio: 431.47 / 100; transition: opacity .3s; }
+.logo__svg { display: block; height: 52px; width: auto; aspect-ratio: 236.85 / 152.14; transition: opacity .3s; }
 .logo:hover .logo__svg { opacity: .72; }
 .logo--light { color: var(--paper); }
 
@@ -639,6 +639,7 @@ details[open] > summary::after { transform: rotate(135deg); }
 }
 @media (max-width: 560px) {
   :root { --header-h: 66px; }
+  .site-header .logo__svg { height: 46px; }
   .cart-btn > span:first-child { display: none; }
   .cart-btn { padding: 0 6px; }
   .sizes { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
